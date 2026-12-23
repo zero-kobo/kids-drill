@@ -22,6 +22,7 @@ window.SITE_ADS = {
     kana: rkBox('画面のあとに、紙に書いて練習したいときの一冊です。', RK_HIRAGANA),
     sum: rkBox('画面のあとに、紙で練習したいときの一冊です。', RK_KAZU),
     sub: rkBox('画面のあとに、紙で練習したいときの一冊です。', RK_KAZU),
+    win: rkBox('プリントのあとに、もっと練習したいときの一冊です。', RK_KAZU),
     hub: rkBox('画面のあとに、紙で練習したいときの本です。', RK_HIRAGANA + RK_KAZU)
   },
   bottom: ``,
@@ -63,7 +64,7 @@ window.SITE_ADS = {
 
   /* ページの種類（sum / sub / kana / kata、トップは hub）に合わせて、枠の中身を選ぶ */
   function pageKind() {
-    var d = document.getElementById('drill');
+    var d = document.getElementById('drill') || document.getElementById('winter');
     return d && d.dataset.kind ? d.dataset.kind : 'hub';
   }
   function pick(v) {
