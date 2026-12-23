@@ -233,7 +233,7 @@ def tool_page(file, cls, kind, title, desc, h1, h1small, lead, chips, mini, sect
 </main>"""
     ld = [app_ld(file, name, desc), crumb_ld(file, name), faq_ld(faq)]
     return (head(file, title, desc, ld) + f'\n<body class="{cls}">\n' + header(file) + "\n" + main + "\n" + footer() +
-            '\n<script src="assets/ads.js?v=%s" defer></script>\n<script src="assets/data.js?v=%s" defer></script>\n<script src="assets/app.js?v=%s" defer></script>\n</body>\n</html>\n' % (VER, VER, VER))
+            '\n<script src="/pr.js" defer></script>\n<script src="assets/ads.js?v=%s" defer></script>\n<script src="assets/data.js?v=%s" defer></script>\n<script src="assets/app.js?v=%s" defer></script>\n</body>\n</html>\n' % (VER, VER, VER))
 
 
 def write(file, html):
@@ -821,7 +821,7 @@ hub_ld = [
     faq_ld(hub_faq),
 ]
 write("index.html", head("index.html", hub_title, hub_desc, hub_ld) + '\n<body class="p-hub">\n' + header("index.html") + "\n" + hub_main + "\n" + footer() +
-      '\n<script src="assets/ads.js?v=%s" defer></script>\n</body>\n</html>\n' % VER)
+      '\n<script src="/pr.js" defer></script>\n<script src="assets/ads.js?v=%s" defer></script>\n</body>\n</html>\n' % VER)
 
 # =====================================================================
 # 運営者情報・プライバシーポリシー
