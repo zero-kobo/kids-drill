@@ -208,6 +208,9 @@ def related(cur):
     return sec("related", "ほかの ドリルも あるよ", f'<div class="rel three">{cards}</div>')
 
 
+PR_NOTE = '<p class="pr-note" style="margin:0;padding:5px 12px;font-size:11px;line-height:1.5;text-align:center;color:#444;background:#eef1f4">このページには広告（PR）が含まれます</p>\n'
+
+
 def tool_page(file, cls, kind, title, desc, h1, h1small, lead, chips, mini, sections, faq, name):
     toc_items = [(i, t) for i, t, _ in sections] + [("faq", "よくある質問")]
     toc = '<nav class="toc" aria-label="このページの もくじ"><b>もくじ</b><ol>' + "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in toc_items) + "</ol></nav>"
@@ -232,7 +235,7 @@ def tool_page(file, cls, kind, title, desc, h1, h1small, lead, chips, mini, sect
 </div></div></div>
 </main>"""
     ld = [app_ld(file, name, desc), crumb_ld(file, name), faq_ld(faq)]
-    return (head(file, title, desc, ld) + f'\n<body class="{cls}">\n' + header(file) + "\n" + main + "\n" + footer() +
+    return (head(file, title, desc, ld) + f'\n<body class="{cls}">\n' + PR_NOTE + header(file) + "\n" + main + "\n" + footer() +
             '\n<script src="/pr.js" defer></script>\n<script src="assets/ads.js?v=%s" defer></script>\n<script src="assets/data.js?v=%s" defer></script>\n<script src="assets/app.js?v=%s" defer></script>\n</body>\n</html>\n' % (VER, VER, VER))
 
 
@@ -820,7 +823,7 @@ hub_ld = [
      "publisher": {"@type": "Organization", "name": OPERATOR}},
     faq_ld(hub_faq),
 ]
-write("index.html", head("index.html", hub_title, hub_desc, hub_ld) + '\n<body class="p-hub">\n' + header("index.html") + "\n" + hub_main + "\n" + footer() +
+write("index.html", head("index.html", hub_title, hub_desc, hub_ld) + '\n<body class="p-hub">\n' + PR_NOTE + header("index.html") + "\n" + hub_main + "\n" + footer() +
       '\n<script src="/pr.js" defer></script>\n<script src="assets/ads.js?v=%s" defer></script>\n</body>\n</html>\n' % VER)
 
 # =====================================================================
